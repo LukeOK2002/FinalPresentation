@@ -4,8 +4,8 @@ SEGS = [
  ('gta6_strain', [('2_sexual', .2), ('2_strain', 4.8)]),
  ('gta6_breakup_mentions', [('3_breakup', .05)]),
  ('gta6_strip_club_realism', [('4_strip', .3)]),
- ('gta6_wgaa_statement', [('5_title', .27), ('5_quote', 6.0)]),
- ('gta6_bbl_map_chart', [('6_miami', 1.0), ('6_bbl', 7.8)]),
+ ('gta6_wgaa_statement', [('5_title', .27), ('5_quote', 4.9)]),
+ ('gta6_bbl_map_chart', [('6_miami', .6), ('6_bbl', 5.9)]),
  ('gta6_chores', [('7_chores', .05)]),
 ]
 for name, vos in SEGS:

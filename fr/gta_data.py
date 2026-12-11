@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kzs import *
 from gta_bars import word_caption, mk
 
-DUR = 6.3
+DUR = 6.1
 SPEED = 2.2          # chart animation runs 2.2x faster than its original 11 s timeline
 
 

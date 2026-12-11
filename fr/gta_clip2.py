@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gta_reel import *   # kz toolkit + shared cast, props and helpers from clip 1
 from gta_bars import word_caption, mk
 
-DUR = 12.0
+DUR = 8.0
 TS = 8.85                       # door slam begins
 SOFA_DX = -120                   # sofa group shifted left to leave room for the door
 
@@ -416,6 +416,8 @@ def draw(cv, t, fi):
     cv.drawRect(R(0, 0, W, H), paint(shader=lin(0, 0, 0, H, [NAVY0, NAVY1])))
     halos(cv, 540, 1650, 120, 5, 90, NAVY2, 60)
     sparkle_field(cv, t, 8, 44, 0, H)
+    t_real = t
+    t = t if t < 4.0 else 4.0 + (t - 4.0) * 1.45     # scene action sped up after she walks in
     ia = t - (TS + .12)
     sh = (1 - ia / .45) ** 2 if 0 <= ia < .45 else 0
     cv.save()
@@ -423,6 +425,7 @@ def draw(cv, t, fi):
     room(cv, t)
     tv_popout2(cv, t, (130, 100, 950, 561), prog(t, 0, .45), game_screen2)
     cv.restore()
+    t = t_real
     if t < 4.8:                                                     # first caption: word by word, fades before the second
         cv.saveLayerAlpha(None, A(255 * (1 - ein(prog(t, 4.5, 4.8)))))
         word_caption(cv, t, .4, .31, mk(['Le jeu contient des représentations', '*hautement *sexualisées des femmes,', '*impossibles *à *éviter']), cy=1520)

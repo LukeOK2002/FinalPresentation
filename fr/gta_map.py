@@ -2,7 +2,7 @@ import os, sys
 from kzs import *
 from gta_bars import word_caption, mk
 
-DUR = 15.5
+DUR = 11.2
 
 # ------------------------------------------------------------------ geography (lon, lat), simplified
 FL_COAST = [  # Florida: St Marys river mouth -> down the east coast -> up the Gulf coast -> Perdido river
@@ -85,7 +85,7 @@ FOCUS_XY = proj(-81.9, 27.7)
 # ------------------------------------------------------------------ scene timing
 T_ZOOM0, T_ZOOM1 = 2.1, 4.8
 T_PIN, T_BADGE = 4.9, 5.35
-T_WIPE0, T_WIPE1 = 7.6, 8.4
+T_WIPE0, T_WIPE1 = 6.2, 7.0
 DT = 1.0                                      # chart runs on its own clock, shifted by DT
 PANEL = (0, 130, W, 1340)
 K_END = 5.2
@@ -873,17 +873,17 @@ def draw(cv, t, fi):
         if wipe < 1:
             cv.save()
             cv.clipPath(cp(cx_, cy_, 2300 * ease(wipe)), skia.ClipOp.kIntersect, True)
-        scene_chart(cv, t - DT)
+        scene_chart(cv, 7.8 + (t - 7.1) * 1.3)    # chart clock: bars start at 7.1 s, sped up 1.3x
         if wipe < 1:
             cv.restore()
             cv.drawCircle(cx_, cy_, 2300 * ease(wipe), paint(YEL, 230, stroke=12))
     w_, g_ = '#FFFFFF', '#FFD23F'
-    if t < 7.3:                                                     # first caption fades out before the wipe
-        fo = 1 - ein(prog(t, 7.0, 7.3))
+    if t < 5.9:                                                     # first caption fades out before the wipe
+        fo = 1 - ein(prog(t, 5.6, 5.9))
         cv.saveLayerAlpha(None, A(255 * fo))
-        word_caption(cv, t, 1.2, .35, mk(['Le jeu se déroule à Miami,', 'la *capitale *américaine *du *BBL']), cy=1500)
+        word_caption(cv, t, .8, .35, mk(['Le jeu se déroule à Miami,', 'la *capitale *américaine *du *BBL']), cy=1500)
         cv.restore()
-    word_caption(cv, t, 8.0, .23, mk(['Par conséquent, il y a plus de', 'personnages avec un BBL que dans', 'tout autre jeu de la série']), cy=1520)
+    word_caption(cv, t, 6.1, .23, mk(['Par conséquent, il y a plus de', 'personnages avec un BBL que dans', 'tout autre jeu de la série']), cy=1520)
     fade = 1 - prog(t, 0, .3)
     if fade > 0:
         cv.drawRect(R(0, 0, W, H), paint('#000000', 255 * fade))

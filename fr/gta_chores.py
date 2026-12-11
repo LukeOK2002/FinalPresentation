@@ -4,7 +4,7 @@ from kzs import *
 from gta_reel import BOY, boy_legs, boy_arms, boy_hands, controller, sofa_back, sofa_front, NF, NR
 from gta_bars import word_caption, mk
 
-DUR = 13.0
+DUR = 4.8
 SCENE_BOTTOM = 1340
 _W, _G = '#FFFFFF', '#FFD23F'
 CAPTION_WORDS = mk(['Les hommes passent plus de temps à', 'faire le ménage dans *le *jeu', 'que dans *la *vraie *vie'])
@@ -328,7 +328,7 @@ def door_cat(cv, t):
     for sx in (-30, 0, 30):
         cv.drawPath(poly([(1040 + sx, 930), (1050 + sx, 1120)], False), paint('#FFD2BF', stroke=5))
     cat(cv, 1044, 1192, 110, t)
-    k = ease(prog(t, 4.4, 4.9))
+    k = ease(prog(t, 3.9, 4.4))
     if k > 0:
         pulse = 1 + .06 * math.sin(t * 8)
         cv.save()

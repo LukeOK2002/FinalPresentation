@@ -3,7 +3,7 @@ SK = '/root/.claude/plugins/synced/4e0ea4d7-c568-4bbf-ae1d-e23fce685fc3_d1ab2ef0
 from kzs import *
 from phone_misunderstanding import phone_back, steam
 
-DUR = 7.0
+DUR = 5.0
 NF, NR = 1300, 115
 PHONE_Y = NF - 2.12 * NR
 

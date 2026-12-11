@@ -1,7 +1,7 @@
 import os, sys
 from kzs import *
 
-DUR = 16.8
+DUR = 14.4
 GOLD = '#FFD23F'
 PINK = '#FF3D9A'
 WHITE = '#FFFFFF'
@@ -52,13 +52,13 @@ Q_LINES = [
     ['honnête', 'et', 'bienveillante,'],
     ['sans', 'interférence', 'extérieure.'],
 ]
-SENT_START = [6.2, 10.75]            # reveal start of sentence 1 and 2
+SENT_START = [5.1, 9.65]            # reveal start of sentence 1 and 2
 QSTEP = .25
 QSTEP2 = .38
 # highlight phrases: list of (word-index ranges per line), colour, start time
 HL_PHRASES = [
-    ([(0, 2, 5), (1, 0, 3), (2, 0, 5)], GOLD, 9.8),          # "ne devrait pas accorder plus d'importance à GTA 6 qu'à vous."
-    ([(3, 3, 4), (4, 0, 3)], '#61E7ED', 14.3),               # "relation honnête et bienveillante,"
+    ([(0, 2, 5), (1, 0, 3), (2, 0, 5)], GOLD, 8.7),          # "ne devrait pas accorder plus d'importance à GTA 6 qu'à vous."
+    ([(3, 3, 4), (4, 0, 3)], '#61E7ED', 13.2),               # "relation honnête et bienveillante,"
 ]
 
 
@@ -97,7 +97,7 @@ def word_index(li, wi):
 
 def draw_scene(cv, t):
     # ---- title
-    dim = 1 - .25 * ease(prog(t, 5.8, 6.6))
+    dim = 1 - .25 * ease(prog(t, 4.7, 5.5))
     for w, c, x, y, ts in TITLE_W:
         a = eout(prog(t, ts, ts + .3))
         if a <= 0:
@@ -109,7 +109,7 @@ def draw_scene(cv, t):
         cv.drawPath(poly([(540 - 150 * rule, 585), (540 + 150 * rule, 585)], False), paint(GOLD, 220, stroke=5))
 
     # ---- quote card
-    ck = prog(t, 5.7, 6.4)
+    ck = prog(t, 4.6, 5.3)
     if ck > 0:
         l, tp, r_, b = CARD
         cx, cy = (l + r_) / 2, (tp + b) / 2
@@ -149,7 +149,7 @@ def draw_scene(cv, t):
         text(cv, w, x, y + (1 - a) * 16, f, NAVY_TXT, A(255 * a), anchor='l', shadow=0)
 
     # ---- attribution
-    at = ease(prog(t, 15.0, 15.6))
+    at = ease(prog(t, 13.4, 13.9))
     if at > 0:
         cv.drawPath(poly([(Q_X, 1318), (Q_X + 70 * at, 1318)], False), paint(YEL, 255, stroke=5))
         text(cv, 'Association des épouses et petites amies d\u2019Amérique', Q_X, 1366 + (1 - at) * 10, font('semi', 27), '#4A45A8', A(255 * at), anchor='l')

@@ -1,7 +1,7 @@
 import os, sys
 from kzs import *
 
-DUR = 9.0
+DUR = 6.0
 
 BARS = [  # name, score, colour, start, end of grow animation
     ('GTA 4', 23.2, '#5B6BFF', .7, 2.1),
@@ -152,7 +152,7 @@ def draw(cv, t, fi):
     cv.translate(540, 760)
     cv.scale(k, k)
     cv.translate(-540, -760)
-    draw_chart(cv, t)
+    draw_chart(cv, t * 1.15)
     cv.restore()
     word_caption(cv, t, .5, .24, CAPTION_WORDS)
     fade = 1 - prog(t, 0, .3)
