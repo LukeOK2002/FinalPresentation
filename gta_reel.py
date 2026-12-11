@@ -1,5 +1,5 @@
 import os, sys
-SK = '/root/.claude/skills/synced/4e0ea4d7-c568-4bbf-ae1d-e23fce685fc3_d1ab2ef0-75cd-4219-be4f-f884141ad564/kurzgesagt-reel'
+SK = '/root/.claude/plugins/synced/4e0ea4d7-c568-4bbf-ae1d-e23fce685fc3_d1ab2ef0-75cd-4219-be4f-f884141ad564/kurzgesagt-reel/skills/kurzgesagt-reel'
 from kzs import *
 from phone_misunderstanding import phone_back, steam
 

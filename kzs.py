@@ -5,7 +5,7 @@ helpers: sparkles, halos, sunbursts, pill shadows, glossy highlights, label tags
 Use `from kzs import *` instead of `from kz import *`.
 """
 import os, sys, colorsys
-SK = '/root/.claude/skills/synced/4e0ea4d7-c568-4bbf-ae1d-e23fce685fc3_d1ab2ef0-75cd-4219-be4f-f884141ad564/kurzgesagt-reel'
+SK = '/root/.claude/plugins/synced/4e0ea4d7-c568-4bbf-ae1d-e23fce685fc3_d1ab2ef0-75cd-4219-be4f-f884141ad564/kurzgesagt-reel/skills/kurzgesagt-reel'
 sys.path.insert(0, SK + '/scripts')
 sys.path.insert(0, SK + '/examples')
 import kz
